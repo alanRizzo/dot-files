@@ -4,10 +4,10 @@ Configuración moderna y completa de Neovim optimizada para desarrollo en Python
 
 ## ✨ Características
 
-- 🎯 **LSP completo** para Python (Pyright, Ruff) y TypeScript/React
+- 🎯 **LSP completo** para Python (Pyright, Ruff), TypeScript/React y Svelte
 - 🔍 **Búsqueda fuzzy** con Telescope
 - 📁 **Explorador de archivos** con nvim-tree
-- ✍️ **Autocompletado inteligente** con nvim-cmp
+- ✍️ **Autocompletado inteligente** con blink.cmp
 - 🎨 **Resaltado de sintaxis** avanzado con Treesitter
 - 🔧 **Formateo automático** con Black y Prettier
 - 🔀 **Integración Git** con Gitsigns
@@ -23,7 +23,9 @@ Configuración moderna y completa de Neovim optimizada para desarrollo en Python
 
 ### LSP y Autocompletado
 - **nvim-lspconfig** - Configuración de servidores LSP
-- **nvim-cmp** - Motor de autocompletado
+- **blink.cmp** - Motor de autocompletado (v2)
+- **copilot.lua** - Proveedor de GitHub Copilot
+- **blink-copilot** - Sugerencias de Copilot dentro de blink.cmp
 - **LuaSnip** - Motor de snippets
 - **friendly-snippets** - Colección de snippets
 
@@ -129,10 +131,10 @@ nvim
 | Atajo | Acción |
 |-------|--------|
 | `]c` / `[c` | Navegar cambios |
-| `<Space>gs` | Stage hunk |
-| `<Space>gr` | Reset hunk |
-| `<Space>gp` | Preview hunk |
-| `<Space>gb` | Git blame |
+| `<Space>gs` | Agregar cambio (stage) |
+| `<Space>gr` | Descartar cambio |
+| `<Space>gp` | Vista previa del cambio |
+| `<Space>gb` | Ver blame de línea |
 
 ### Comentarios
 | Atajo | Acción |
@@ -149,6 +151,14 @@ nvim
 | `<CR>` | Confirmar |
 | `<C-Space>` | Mostrar completado |
 
+### GitHub Copilot
+
+Copilot aparece como una fuente más dentro de `blink.cmp`. Para autenticarlo:
+
+```vim
+:Copilot auth
+```
+
 ## 🐍 Python - Configuración Específica
 
 - **LSP**: Pyright (análisis de tipos) + Ruff (linting rápido)
@@ -163,6 +173,12 @@ nvim
 - **Linting**: ESLint
 - **Auto-tags**: Cierre automático de tags JSX
 - **Indentación**: 2 espacios (ajustable en opciones)
+
+## 🧡 Svelte
+
+- **LSP**: Svelte Language Server
+- **Formateo**: Prettier
+- **Navegación**: `gd` funciona entre componentes Svelte y archivos TypeScript/JavaScript
 
 ## 🔧 Personalización
 

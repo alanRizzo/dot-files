@@ -1,0 +1,2 @@
+# [language-server.basedpyright.config]
+# basedpyright.analysis.typeCheckingMode = "basic"

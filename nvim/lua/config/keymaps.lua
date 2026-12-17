@@ -56,11 +56,11 @@ keymap("v", "<C-c>", "gc", { desc = "Comentar selección", remap = true })
 -- Modo Insert --
 
 -- Salir de insert mode rápido
-keymap("i", "jk", "<ESC>", { desc = "Salir de insert mode" })
-keymap("i", "kj", "<ESC>", { desc = "Salir de insert mode" })
+keymap("i", "jk", "<ESC>", { desc = "Salir del modo insertar" })
+keymap("i", "kj", "<ESC>", { desc = "Salir del modo insertar" })
 
 -- Modo Terminal --
 
 -- Salir del modo terminal
-keymap("t", "<ESC>", "<C-\\><C-n>", { desc = "Salir modo terminal" })
-keymap("t", "jk", "<C-\\><C-n>", { desc = "Salir modo terminal" })
+keymap("t", "<ESC>", "<C-\\><C-n>", { desc = "Salir del modo terminal" })
+keymap("t", "jk", "<C-\\><C-n>", { desc = "Salir del modo terminal" })

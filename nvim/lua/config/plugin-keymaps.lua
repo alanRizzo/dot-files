@@ -16,7 +16,7 @@ wk.add({
   { "<leader>H", "<cmd>Telescope help_tags<cr>", desc = "Buscar ayuda" },
 
   -- Nvim-tree
-  { "<leader>e", "<cmd>NvimTreeToggle<cr>", desc = "Toggle explorador" },
+  { "<leader>e", "<cmd>NvimTreeToggle<cr>", desc = "Alternar explorador" },
 
   -- Mason
   { "<leader>lm", "<cmd>Mason<cr>", desc = "Abrir Mason" },

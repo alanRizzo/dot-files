@@ -6,15 +6,13 @@ return {
   "neovim/nvim-lspconfig",
   event = { "BufReadPre", "BufNewFile" },
   dependencies = {
-    "hrsh7th/cmp-nvim-lsp",
+    "saghen/blink.cmp",
     "williamboman/mason.nvim",
     "williamboman/mason-lspconfig.nvim",
   },
   config = function()
-    local cmp_nvim_lsp = require("cmp_nvim_lsp")
-
     -- Capacidades de autocompletado
-    local capabilities = cmp_nvim_lsp.default_capabilities()
+    local capabilities = require("blink.cmp").get_lsp_capabilities()
 
     -- Función para ejecutar cuando se adjunta un LSP
     local on_attach = function(client, bufnr)
@@ -24,7 +22,7 @@ return {
       -- Keymaps LSP
       keymap("n", "gD", vim.lsp.buf.declaration, vim.tbl_extend("force", opts, { desc = "Ir a declaración" }))
       keymap("n", "gd", vim.lsp.buf.definition, vim.tbl_extend("force", opts, { desc = "Ir a definición" }))
-      keymap("n", "K", vim.lsp.buf.hover, vim.tbl_extend("force", opts, { desc = "Hover información" }))
+      keymap("n", "K", vim.lsp.buf.hover, vim.tbl_extend("force", opts, { desc = "Mostrar documentación" }))
       keymap("n", "gi", vim.lsp.buf.implementation, vim.tbl_extend("force", opts, { desc = "Ir a implementación" }))
       keymap("n", "gr", vim.lsp.buf.references, vim.tbl_extend("force", opts, { desc = "Ver referencias" }))
       keymap("n", "<leader>lr", vim.lsp.buf.rename, vim.tbl_extend("force", opts, { desc = "Renombrar" }))
@@ -253,6 +251,12 @@ return {
       },
     }
 
+    -- Svelte
+    vim.lsp.config.svelte = {
+      capabilities = capabilities,
+      on_attach = on_attach,
+    }
+
     -- HTML
     vim.lsp.config.html = {
       capabilities = capabilities,
@@ -278,6 +282,6 @@ return {
     }
 
     -- Habilitar todos los servidores configurados
-    vim.lsp.enable({ "lua_ls", "pyright", "ruff", "ts_ls", "html", "cssls", "tailwindcss", "jsonls" })
+    vim.lsp.enable({ "lua_ls", "pyright", "ruff", "ts_ls", "svelte", "html", "cssls", "tailwindcss", "jsonls" })
   end,
 }

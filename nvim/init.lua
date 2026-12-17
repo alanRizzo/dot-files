@@ -22,6 +22,9 @@ vim.g.maplocalleader = " "
 -- Cargar opciones generales
 require("config.options")
 
+-- Cargar detección de filetypes personalizados
+require("config.filetypes")
+
 -- Cargar keymaps básicos
 require("config.keymaps")
 

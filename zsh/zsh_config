@@ -47,40 +47,36 @@ function y() {
 # -------------------------------------------------------------------------------------------------
 
 auto_python_venv() {
-  local VENV_DIR="./.venv"
-  local CURRENT_DIR="$PWD"
-  local PREVIOUS_DIR="$AUTO_PYTHON_VENV_ROOT"
+  local current_dir="${PWD:A}"
+  local venv_dir=""
 
-  is_not_child_or_same() {
-    local parent=$(realpath "$1")
-    local folder=$(realpath "$2")
-    [[ "$folder" != "$parent" && "$folder" != "$parent"/* ]]
-  }
-
-  # Only act if directory changed
-  if [[ "$CURRENT_DIR" != "$PREVIOUS_DIR" ]]; then
-    # If virtualenv is active and we moved outside its project, deactivate
-    if [[ -n "$VIRTUAL_ENV" ]] && is_not_child_or_same "$(dirname "$VIRTUAL_ENV")" "$CURRENT_DIR"; then
-
-      deactivate
+  while true; do
+    if [[ -r "$current_dir/.venv/bin/activate" ]]; then
+      venv_dir="${current_dir}/.venv"
+      venv_dir="${venv_dir:A}"
+      break
     fi
+    [[ "$current_dir" == "/" ]] && break
+    current_dir="${current_dir:h}"
+  done
 
-    # If no virtualenv is active and there's a .venv folder, activate it
-    if [[ -d "$VENV_DIR" && -z $VIRTUAL_ENV ]]; then
-      source "$VENV_DIR/bin/activate"
-    fi
+  if [[ -n "$VIRTUAL_ENV" && "${VIRTUAL_ENV:A}" == "$venv_dir" ]]; then
+    return
   fi
 
-  # Update root directory
-  export AUTO_PYTHON_VENV_ROOT="$CURRENT_DIR"
+  if [[ -n "$VIRTUAL_ENV" ]]; then
+    (( $+functions[deactivate] )) || return 1
+    deactivate
+  fi
+
+  if [[ -n "$venv_dir" ]]; then
+    source "$venv_dir/bin/activate"
+  fi
 }
 
 # Hook the function to be called when the directory changes
 autoload -U add-zsh-hook
 add-zsh-hook chpwd auto_python_venv
-
-# Initialize AUTO_PYTHON_VENV_ROOT
-export AUTO_PYTHON_VENV_ROOT="$PWD"
 
 # -------------------------------------------------------------------------------------------------
 # Alias

@@ -1,0 +1,73 @@
+[sidebar]
+width = 280
+visibility = "pinnedOpen"
+
+[pane_layout]
+laptop = "compact"
+large_display = "balanced"
+ultrawide = "balanced"
+right_split_behavior = "adaptive"
+visible_split_window_width = 1920
+
+[panes]
+show_labels = true
+show_borders = true
+inactive_opacity = 0.7
+show_project_icons = true
+smooth_scroll_enabled = false
+focus_follows_mouse = false
+focus_follows_mouse_delay = "short"
+focus_on_1password_prompt = true
+
+[open_with]
+primary_target_id = "finder"
+enabled_target_ids = ["finder", "vscode", "cursor", "xcode"]
+
+[server_detection]
+passive_detection_enabled = true
+preferred_browser_id = "system-default"
+enabled_browser_target_ids = ["safari", "chrome", "firefox", "arc", "brave", "edge", "orion", "dia", "zen", "sizzy", "mullvad-browser", "helium", "vivaldi", "opera", "chromium", "tor-browser", "velja", "sigmaos", "floorp", "comet"]
+ignored_port_rules = []
+
+[error_reporting]
+enabled = true
+
+[updates]
+channel = "stable"
+
+[notifications]
+sound_name = ""
+
+[confirmations]
+confirm_before_closing_pane = true
+confirm_before_closing_window = true
+confirm_before_quitting = true
+
+[clipboard]
+always_clean_copies = false
+flatten_multi_line_commands = true
+command_flatten_aggressiveness = "normal"
+preserve_blank_lines_when_flattening = false
+remove_box_drawing = true
+flatten_slash_command_selections = true
+strip_url_tracking_parameters = true
+quote_paths_with_spaces = true
+show_copy_markdown_command = true
+
+[worklanes]
+new_worklane_placement = "after_current"
+
+[restore]
+restore_workspace_on_launch = true
+
+[agent_teams]
+enabled = false
+
+[agent_caffeination]
+enabled = true
+
+[menu_bar]
+show_status_item = true
+
+[agent_integrations]
+grandfathered_v1 = true

@@ -1,0 +1,6 @@
+[filesystem "Homebrew|26.0.1|/dev/disk3s5"]
+	timestampResolution = 13000 nanoseconds
+	minRacyThreshold = 0 nanoseconds
+[filesystem "Homebrew|26.0.2.1|/dev/disk3s5"]
+	timestampResolution = 2000 nanoseconds
+	minRacyThreshold = 0 nanoseconds

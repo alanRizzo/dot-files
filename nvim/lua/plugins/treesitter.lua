@@ -17,6 +17,7 @@ return {
         "javascript",
         "typescript",
         "tsx",
+        "svelte",
         "html",
         "css",
         "json",

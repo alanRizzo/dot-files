@@ -42,21 +42,11 @@ return {
   config = function(_, opts)
     local wk = require("which-key")
     wk.setup(opts)
-
-    -- Definir grupos de teclas (nueva API)
     wk.add({
-      { "<leader>f", group = "Files" },
       { "<leader>l", group = "LSP" },
       { "<leader>g", group = "Git" },
-      { "<leader>d", group = "Debug" },
-      { "<leader>t", group = "Test" },
-      { "<leader>c", group = "Code" },
-      { "<leader>b", group = "Buffers" },
-      { "<leader>e", desc = "Toggle explorador" },
-      { "<leader>w", desc = "Save" },
-      { "<leader>q", desc = "Quit" },
-      { "<leader>h", desc = "Clear search" },
-      { "<leader>x", desc = "Close buffer" },
+      { "<leader>d", group = "Depurar" },
+      { "<leader>t", group = "Pruebas" },
     })
   end,
 }

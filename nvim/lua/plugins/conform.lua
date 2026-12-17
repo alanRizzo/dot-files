@@ -21,6 +21,7 @@ return {
         javascriptreact = { "prettier" },
         typescript = { "prettier" },
         typescriptreact = { "prettier" },
+        svelte = { "prettier" },
 
         -- Web
         css = { "prettier" },

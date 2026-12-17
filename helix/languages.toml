@@ -126,6 +126,7 @@ language-servers = [
   ] },
 ]
 formatter = { command = "prettierd", args = [
+  "--single-quote",
   "--stdin-filepath",
   "%{buffer_name}",
 ] }
@@ -143,6 +144,7 @@ language-servers = [
   ] },
 ]
 formatter = { command = "prettierd", args = [
+  "--single-quote",
   "--stdin-filepath",
   "%{buffer_name}",
 ] }
@@ -161,6 +163,7 @@ language-servers = [
   "tailwindcss-ls",
 ]
 formatter = { command = "prettierd", args = [
+  "--single-quote",
   "--stdin-filepath",
   "%{buffer_name}",
 ] }

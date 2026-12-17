@@ -35,13 +35,15 @@ return {
           "pyright", -- Python LSP
           "ruff", -- Python linter/formatter
           "ts_ls", -- TypeScript/JavaScript LSP
+          "svelte", -- Svelte Language Server
           "tailwindcss", -- Tailwind CSS
           "html", -- HTML LSP
           "cssls", -- CSS LSP
           "jsonls", -- JSON LSP
         },
         automatic_installation = true,
-        -- NO configurar handlers aquí, se hace en lsp.lua
+        -- Deshabilitado: los servidores se configuran y habilitan manualmente en lsp.lua
+        automatic_enable = false,
       })
     end,
   },
@@ -59,6 +61,7 @@ return {
           "isort", -- Python import sorter
           "prettier", -- JavaScript/TypeScript/React formatter
           "stylua", -- Lua formatter
+          "copilot-language-server", -- Servidor LSP de GitHub Copilot (usado por copilot.lua)
         },
         auto_update = true,
         run_on_start = true,
